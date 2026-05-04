@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: sunsama-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MONGODB_URL
+        sync: false          # set in dashboard — your Atlas connection string
+      - key: DB_NAME
+        value: sunsama
+      - key: CORS_ORIGINS
+        value: https://sunsama-app.onrender.com
+      - key: PYTHON_VERSION
+        value: "3.12"
+
+  - type: web
+    name: sunsama-app
+    runtime: node
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: BACKEND_URL
+        value: https://sunsama-api.onrender.com
+      - key: NEXT_PUBLIC_API_URL
+        value: /api
+      - key: NODE_VERSION
+        value: "22"
